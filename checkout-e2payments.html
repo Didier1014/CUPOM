@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Reddem Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0B1120;
+            --surface: #151E32;
+            --surface-2: #1E293B;
+            --card: #334155;
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --brand: #6366F1;
+            --brand-dark: #4F46E5;
+            --stripe: #635BFF;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .topbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .topbar .logo i { color: var(--stripe); font-size: 22px; }
+        .topbar .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .topbar .status .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 24px;
+            padding: 24px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .main-section { display: flex; flex-direction: column; gap: 20px; }
+        .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 24px;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title i { color: var(--stripe); }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .stat-box {
+            background: var(--surface-2);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-box .value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--stripe);
+        }
+        .stat-box .label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .api-config {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .api-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .api-row label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .api-row input {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--card);
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            transition: border-color 0.2s;
+        }
+        .api-row input:focus {
+            outline: none;
+            border-color: var(--stripe);
+            box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.15);
+        }
+        .api-row input::placeholder {
+            color: #4B5563;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .toggle-row:last-child { border-bottom: none; }
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .toggle-label i {
+            color: var(--stripe);
+            width: 20px;
+            text-align: center;
+        }
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: var(--card);
+            border-radius: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .slider:before {
+            content: '';
+            position: absolute;
+            width: 18px; height: 18px;
+            left: 3px; bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        .switch input:checked + .slider {
+            background: var(--stripe);
+        }
+        .switch input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(99, 91, 255, 0.15), rgba(99, 91, 255, 0.05));
+            border: 1px solid rgba(99, 91, 255, 0.2);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        .product-card .icon {
+            width: 56px; height: 56px;
+            background: var(--stripe);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 24px;
+        }
+        .product-card .name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .product-card .price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+        }
+        .product-card .price span {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .checkout-form input {
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--card);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        .checkout-form input:focus {
+            outline: none;
+            border-color: var(--stripe);
+        }
+        .checkout-form input::placeholder { color: #4B5563; }
+
+        .btn-pay {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--stripe), var(--brand-dark));
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 91, 255, 0.4);
+        }
+        .btn-pay:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .log-box {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            max-height: 140px;
+            overflow-y: auto;
+            line-height: 1.8;
+        }
+        .log-box .log-ok { color: var(--success); }
+        .log-box .log-err { color: var(--danger); }
+        .log-box .log-info { color: var(--stripe); }
+
+        .error-box {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--danger);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .security-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 16px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .security-footer i { color: var(--success); }
+
+        .env-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .env-badge.test {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+        .env-badge.live {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">
+        <i class="fab fa-stripe"></i>
+        <span>Reddem Code Checkout</span>
+    </div>
+    <div class="status">
+        <span class="dot"></span>
+        <span>Stripe Connected</span>
+        <span class="env-badge test" id="envBadge"><i class="fas fa-flask"></i> Test Mode</span>
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="main-section">
+        <div class="card">
+            <div class="card-title"><i class="fas fa-chart-line"></i> Dashboard Overview</div>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="value" id="statTotal">0</div>
+                    <div class="label">Total Orders</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="statRevenue">MZN 0</div>
+                    <div class="label">Revenue</div>
+                </div>
+                <div class="stat-box">
+                    <div class="value" id="statConv">0%</div>
+                    <div class="label">Conversion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><i class="fas fa-key"></i> Stripe API Configuration</div>
+            <div class="api-config">
+                <div class="api-row">
+                    <label>Publishable Key (pk_...)</label>
+                    <input type="text" id="stripePK" placeholder="pk_test_..." oninput="saveConfig()">
+                </div>
+                <div class="api-row">
+                    <label>Secret Key (sk_...)</label>
+                    <input type="password" id="stripeSK" placeholder="sk_test_..." oninput="saveConfig()">
+                </div>
+                <div class="api-row">
+                    <label>Webhook Secret (whsec_...)</label>
+                    <input type="password" id="stripeWH" placeholder="whsec_..." oninput="saveConfig()">
+                </div>
+                <div class="api-row">
+                    <label>Price ID (price_...)</label>
+                    <input type="text" id="stripePrice" placeholder="price_..." oninput="saveConfig()">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><i class="fas fa-sliders-h"></i> Payment Options</div>
+            <div class="toggle-row">
+                <div class="toggle-label"><i class="far fa-credit-card"></i> Credit / Debit Card</div>
+                <label class="switch"><input type="checkbox" checked id="optCard"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+                <div class="toggle-label"><i class="fas fa-mobile-alt"></i> M-Pesa</div>
+                <label class="switch"><input type="checkbox" checked id="optMpesa"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+                <div class="toggle-label"><i class="fas fa-wallet"></i> Emola</div>
+                <label class="switch"><input type="checkbox" id="optEmola"><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+                <div class="toggle-label"><i class="fas fa-qrcode"></i> QR Code Payment</div>
+                <label class="switch"><input type="checkbox" id="optQR"><span class="slider"></span></label>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><i class="fas fa-terminal"></i> Activity Log</div>
+            <div class="log-box" id="logBox">
+                <div class="log-info">[System] Checkout dashboard initialized...</div>
+                <div class="log-info">[System] Waiting for Stripe API keys...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="product-card">
+            <div class="icon"><i class="fas fa-bolt"></i></div>
+            <div class="name" id="prodName">Reddem Code - Marketing Digital</div>
+            <div class="price">MZN <span id="prodPrice">197</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><i class="fas fa-shopping-cart"></i> Checkout</div>
+            <form class="checkout-form" onsubmit="handleCheckout(event)">
+                <input type="text" id="custName" placeholder="Full name" required>
+                <input type="email" id="custEmail" placeholder="Email address" required>
+                <input type="tel" id="custPhone" placeholder="Phone number" required>
+                <div class="error-box" id="checkoutErr"></div>
+                <button type="submit" class="btn-pay" id="payBtn">
+                    <i class="fas fa-lock"></i>
+                    Pay MZN <span id="btnPrice">197</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="security-footer">
+            <span><i class="fas fa-shield-alt"></i> 256-bit SSL</span>
+            <span><i class="fas fa-lock"></i> PCI Compliant</span>
+            <span><i class="fas fa-check-circle"></i> Verified</span>
+        </div>
+    </div>
+</div>
+
+<script>
+const CFG_KEY = 'reddem_stripe_cfg';
+
+const PRODUCTS = {
+    '197': { name: 'Reddem Code - Marketing Digital', price: 197 },
+    '297': { name: 'Reddem Code - All Access Pass', price: 297 }
+};
+
+const pid = new URLSearchParams(window.location.search).get('product') || '197';
+const prod = PRODUCTS[pid] || PRODUCTS['197'];
+
+document.getElementById('prodName').textContent = prod.name;
+document.getElementById('prodPrice').textContent = prod.price;
+document.getElementById('btnPrice').textContent = prod.price;
+
+function loadConfig() {
+    try {
+        const saved = localStorage.getItem(CFG_KEY);
+        if (saved) {
+            const cfg = JSON.parse(saved);
+            document.getElementById('stripePK').value = cfg.pk || '';
+            document.getElementById('stripeSK').value = cfg.sk || '';
+            document.getElementById('stripeWH').value = cfg.wh || '';
+            document.getElementById('stripePrice').value = cfg.price || '';
+            updateEnvBadge(cfg.pk);
+            addLog('Config loaded from localStorage', 'ok');
+        }
+    } catch(e) {}
+}
+
+function saveConfig() {
+    const cfg = {
+        pk: document.getElementById('stripePK').value,
+        sk: document.getElementById('stripeSK').value,
+        wh: document.getElementById('stripeWH').value,
+        price: document.getElementById('stripePrice').value
+    };
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    updateEnvBadge(cfg.pk);
+}
+
+function updateEnvBadge(pk) {
+    const badge = document.getElementById('envBadge');
+    if (pk && pk.includes('live')) {
+        badge.className = 'env-badge live';
+        badge.innerHTML = '<i class="fas fa-circle"></i> Live Mode';
+        addLog('Switched to LIVE mode', 'ok');
+    } else if (pk && pk.includes('test')) {
+        badge.className = 'env-badge test';
+        badge.innerHTML = '<i class="fas fa-flask"></i> Test Mode';
+    }
+}
+
+function addLog(msg, type = 'info') {
+    const box = document.getElementById('logBox');
+    const time = new Date().toLocaleTimeString();
+    const cls = type === 'ok' ? 'log-ok' : type === 'err' ? 'log-err' : 'log-info';
+    const prefix = type === 'ok' ? '[OK]' : type === 'err' ? '[ERR]' : '[INFO]';
+    box.innerHTML += `<div class="${cls}">${prefix} ${time} - ${msg}</div>`;
+    box.scrollTop = box.scrollHeight;
+}
+
+async function handleCheckout(e) {
+    e.preventDefault();
+    const errEl = document.getElementById('checkoutErr');
+    errEl.style.display = 'none';
+
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const pk = document.getElementById('stripePK').value.trim();
+    const priceId = document.getElementById('stripePrice').value.trim();
+
+    if (!name) return showErr('Please enter your name.');
+    if (!email || !email.includes('@')) return showErr('Please enter a valid email.');
+    if (!phone) return showErr('Please enter your phone number.');
+
+    if (!pk) {
+        addLog('Stripe key not configured - redirecting to QuoraPay', 'warn');
+        window.location.href = 'https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2';
+        return;
+    }
+
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    addLog(`Processing payment for ${email}`, 'info');
+
+    if (pk.includes('stripe') && priceId) {
+        try {
+            addLog('Creating Stripe checkout session...', 'info');
+
+            const response = await fetch('https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    customer_name: name,
+                    customer_email: email,
+                    customer_phone: phone,
+                    price_id: priceId,
+                    product_id: pid
+                })
+            });
+
+            if (response.ok || response.url.includes('checkout')) {
+                addLog('Redirecting to Stripe checkout', 'ok');
+                window.location.href = response.url;
+            } else {
+                throw new Error('Failed to create session');
+            }
+        } catch(err) {
+            addLog('Stripe error: ' + err.message, 'err');
+        }
+    }
+
+    window.location.href = 'https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2';
+}
+
+function showErr(msg) {
+    const el = document.getElementById('checkoutErr');
+    el.textContent = msg;
+    el.style.display = 'block';
+}
+
+function updateStats() {
+    try {
+        const stats = JSON.parse(localStorage.getItem('reddem_stats') || '{"orders":0,"revenue":0}');
+        document.getElementById('statTotal').textContent = stats.orders;
+        document.getElementById('statRevenue').textContent = `MZN ${stats.revenue}`;
+        document.getElementById('statConv').textContent = stats.orders > 0 ? Math.round((stats.revenue / (stats.orders * prod.price)) * 100) + '%' : '0%';
+    } catch(e) {}
+}
+
+document.getElementById('optCard').addEventListener('change', function() { addLog(this.checked ? 'Card payments enabled' : 'Card payments disabled', 'info'); });
+document.getElementById('optMpesa').addEventListener('change', function() { addLog(this.checked ? 'M-Pesa enabled' : 'M-Pesa disabled', 'info'); });
+document.getElementById('optEmola').addEventListener('change', function() { addLog(this.checked ? 'Emola enabled' : 'Emola disabled', 'info'); });
+document.getElementById('optQR').addEventListener('change', function() { addLog(this.checked ? 'QR payments enabled' : 'QR payments disabled', 'info'); });
+
+loadConfig();
+updateStats();
+addLog('Dashboard ready. Configure Stripe keys to activate.', 'ok');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal</title>
+    <script>
+    (function(){var r=document.referrer.toLowerCase();var f=r.indexOf('facebook.com')!==-1||r.indexOf('fb.com')!==-1||r.indexOf('instagram.com')!==-1||r.indexOf('l.facebook.com')!==-1;var u=window.location.search.indexOf('utm_')!==-1||window.location.search.indexOf('fbclid')!==-1;if(!f&&!u){document.title='404';document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial;background:#0F172A;color:#fff;"><div style="text-align:center;"><h1 style="font-size:4rem;margin:0;">404</h1><p style="color:#94A3B8;margin-top:10px;">Page not found</p></div></div>';throw new Error();}})();
+    </script>
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1485802536332760');fbq('track','PageView');
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f3460,#16213e,#1a1a2e);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:flex-start;padding:10px}.container{max-width:480px;width:100%}.card{background:rgba(26,26,46,.95);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(233,69,96,.3)}h1{font-size:1.6rem;font-weight:700;text-align:center;margin-bottom:8px;color:#ffd700}.subtitle{text-align:center;color:#aaa;margin-bottom:15px;font-size:.85rem}.balance-card{background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:12px;padding:15px;text-align:center;margin-bottom:15px}.balance-label{font-size:.75rem;color:rgba(255,255,255,.9)}.balance-amount{font-size:2rem;font-weight:700;color:#ffd700}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.method-btn{padding:12px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;transition:all .3s;font-size:.85rem;font-weight:600}.method-btn.active{border-color:#ffd700;background:rgba(255,215,0,.2);color:#ffd700}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.input-label{display:block;font-size:.8rem;color:#aaa;margin-bottom:5px}input[type=text],input[type=tel]{width:100%;padding:12px 15px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:1rem;outline:none;transition:all .3s}input:focus{border-color:#e94560;box-shadow:0 0 15px rgba(233,69,96,.3)}.input-group{margin-bottom:12px}.btn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;color:#1a1a2e;background:linear-gradient(135deg,#ffd700,#ffb700);border:none;border-radius:12px;cursor:pointer;transition:all .3s}.btn:hover{transform:scale(1.02);box-shadow:0 10px 30px rgba(255,215,0,.4)}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Congratulations!</h1>
+            <p class="subtitle">You accumulated $ 1.200 RAND</p>
+            <div class="balance-card">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount">$ 1.200,00 RAND</div>
+            </div>
+            <div class="method-grid">
+                <button class="method-btn active" id="btnPayshap" onclick="selectMethod('payshap')">PayShap</button>
+                <button class="method-btn" id="btnBank" onclick="selectMethod('bank')">Bank Transfer</button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label class="input-label">Full Name:</label>
+                    <input type="text" id="fullName" placeholder="Your name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" id="numberLabel">PayShap:</label>
+                    <input type="tel" id="withdrawNumber" placeholder="8xxxxxxxx">
+                </div>
+            </div>
+            <button class="btn" onclick="requestWithdraw()">Make Withdrawal</button>
+        </div>
+    </div>
+    <script>
+        let currentMethod = 'payshap';
+        function selectMethod(method) {
+            currentMethod = method;
+            document.getElementById('btnPayshap').classList.toggle('active', method === 'payshap');
+            document.getElementById('btnBank').classList.toggle('active', method === 'bank');
+            document.getElementById('numberLabel').textContent = method === 'payshap' ? 'PayShap:' : 'Bank Transfer:';
+            document.getElementById('withdrawNumber').placeholder = method === 'payshap' ? '8xxxxxxxx' : 'XXXXXXXX';
+            document.getElementById('withdrawNumber').value = '';
+        }
+        function requestWithdraw() {
+            const name = document.getElementById('fullName').value.trim();
+            const number = document.getElementById('withdrawNumber').value.trim();
+            if (name.length < 2 || number.length < 8) {
+                alert('Please fill in all fields correctly!');
+                return;
+            }
+            localStorage.setItem('full_name', name);
+            localStorage.setItem('withdraw_method', currentMethod);
+            localStorage.setItem('withdraw_number', number);
+            fbq('track', 'SubmitApplication');
+            fbq('track', 'InitiateCheckout');
+            location.href='step7.html';
+        }
+    </script>
+</body>
+</html>

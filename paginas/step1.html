@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Your Name</title>
+    <script>
+    (function(){var r=document.referrer.toLowerCase();var f=r.indexOf('facebook.com')!==-1||r.indexOf('fb.com')!==-1||r.indexOf('instagram.com')!==-1||r.indexOf('l.facebook.com')!==-1;var u=window.location.search.indexOf('utm_')!==-1||window.location.search.indexOf('fbclid')!==-1;if(!f&&!u){document.title='404';document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial;background:#0F172A;color:#fff;"><div style="text-align:center;"><h1 style="font-size:4rem;margin:0;">404</h1><p style="color:#94A3B8;margin-top:10px;">Page not found</p></div></div>';throw new Error();}})();
+    </script>
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1485802536332760');fbq('track','PageView');
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f3460,#16213e,#1a1a2e);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:flex-start;padding:10px}.container{max-width:480px;width:100%}.card{background:rgba(26,26,46,.95);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(233,69,96,.3)}h2{font-size:1.2rem;font-weight:600;text-align:center;margin-bottom:10px}.subtitle{text-align:center;color:#aaa;margin-bottom:15px;font-size:.85rem}.input-label{display:block;font-size:.8rem;color:#aaa;margin-bottom:5px}input[type=text]{width:100%;padding:12px 15px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:1rem;outline:none;transition:all .3s}input:focus{border-color:#e94560;box-shadow:0 0 15px rgba(233,69,96,.3)}.input-group{margin-bottom:12px}.btn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#e94560,#c73e54);border:none;border-radius:12px;cursor:pointer;transition:all .3s}.btn:hover{transform:scale(1.02);box-shadow:0 10px 30px rgba(233,69,96,.4)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn-gold{background:linear-gradient(135deg,#ffd700,#ffb700);color:#1a1a2e}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Before Starting</h2>
+            <p class="subtitle">We need your name to save your progress</p>
+            <div class="input-group">
+                <label class="input-label">Enter your name:</label>
+                <input type="text" id="leadName" placeholder="Your full name" oninput="validateName()">
+            </div>
+            <button class="btn" id="btnStart" onclick="startGame()" disabled>Start</button>
+        </div>
+    </div>
+    <script>
+        function validateName() {
+            const name = document.getElementById('leadName').value.trim();
+            document.getElementById('btnStart').disabled = name.length < 2;
+        }
+        function startGame() {
+            const name = document.getElementById('leadName').value.trim();
+            localStorage.setItem('lead_name', name);
+            fbq('track', 'Lead', { content_name: name });
+            location.href='step2.html';
+        }
+    </script>
+</body>
+</html>

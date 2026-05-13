@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start</title>
+    <script>
+    (function(){var r=document.referrer.toLowerCase();var f=r.indexOf('facebook.com')!==-1||r.indexOf('fb.com')!==-1||r.indexOf('instagram.com')!==-1||r.indexOf('l.facebook.com')!==-1;var u=window.location.search.indexOf('utm_')!==-1||window.location.search.indexOf('fbclid')!==-1;if(!f&&!u){document.title='404';document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial;background:#0F172A;color:#fff;"><div style="text-align:center;"><h1 style="font-size:4rem;margin:0;">404</h1><p style="color:#94A3B8;margin-top:10px;">Page not found</p></div></div>';throw new Error();}})();
+    </script>
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1485802536332760');fbq('track','PageView');
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f3460,#16213e,#1a1a2e);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:flex-start;padding:10px}.container{max-width:480px;width:100%}.card{background:rgba(26,26,46,.95);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(233,69,96,.3)}h1{font-size:1.6rem;font-weight:700;text-align:center;margin-bottom:8px;color:#ffd700}.subtitle{text-align:center;color:#aaa;margin-bottom:15px;font-size:.85rem}.balance-card{background:linear-gradient(135deg,#e94560,#c73e54);border-radius:12px;padding:15px;text-align:center;margin-bottom:15px}.balance-label{font-size:.75rem;color:rgba(255,255,255,.9)}.balance-amount{font-size:2rem;font-weight:700;color:#ffd700}.step-item{background:rgba(255,255,255,.05);border-radius:12px;padding:15px;margin-bottom:10px;display:flex;align-items:center;gap:12px}.step-item .number{width:40px;height:40px;background:#ffd700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a1a2e;font-size:1.2rem;flex-shrink:0}.step-item .number.inactive{background:rgba(255,255,255,.2);color:#fff}.step-item .text{flex:1}.step-item .text p{margin:0}.step-item .text .title{font-weight:600;margin-bottom:3px}.step-item .text .desc{color:#aaa;font-size:.8rem}.btn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#ffd700,#ffb700);border:none;border-radius:12px;cursor:pointer;transition:all .3s}.btn:hover{transform:scale(1.02);box-shadow:0 10px 30px rgba(255,215,0,.4)}.security-note{margin-top:15px;padding-top:15px;border-top:1px solid rgba(255,255,255,.1);text-align:center}.security-note p{margin:0}.security-note .secure{color:#22c55e;font-weight:600;font-size:.8rem;margin-bottom:5px}.security-note .info{color:#aaa;font-size:.75rem;line-height:1.4}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div style="text-align:center;margin-bottom:15px;">
+                <h1 style="font-size:1.8rem;margin-bottom:5px;">Welcome!</h1>
+                <p class="subtitle" style="font-size:1rem;">How about we make some extra income together?</p>
+                <p style="color:#ffd700;font-weight:700;font-size:1rem;margin-top:8px;">Before the New Year</p>
+            </div>
+            <div class="balance-card" style="background:linear-gradient(135deg,#e94560,#c73e54);">
+                <div class="balance-label">Your Reward</div>
+                <div class="balance-amount" style="font-size:1.8rem;">$ 1.200 RAND</div>
+            </div>
+            <div class="step-item">
+                <div class="number">1</div>
+                <div class="text">
+                    <p class="title">Start Now →</p>
+                    <p class="desc">It's simple, fast, and hassle-free.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="number inactive">2</div>
+                <div class="text">
+                    <p class="title">Make your withdrawal.</p>
+                    <p class="desc">Increase your balance to make your first withdrawal.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="location.href='paginas/step1.html'">Start Now →</button>
+            <div class="security-note">
+                <p class="secure">✓ Your information is 100% secure!</p>
+                <p class="info">This website is secure and has an SSL Certificate.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing Course | Special Offer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/produto.css">
+</head>
+<body>
+    <div class="hero">
+        <h1>Reddem Code<br>Digital Marketing Course</h1>
+        <p>Master digital marketing from zero to advanced. Learn strategies that actually work and multiply your results.</p>
+        
+        <div class="urgency-banner">
+            <i class="fas fa-fire"></i>
+            <strong>FINAL REWARD: Save RANDS 1200</strong> - Offer ends when spots fill up!
+        </div>
+    </div>
+
+    <div class="bonus-section">
+        <h3>🎁 Bonus: How to Make Extra RANDS Writing Coupons</h3>
+        <p>Learn how to create winning coupon codes that drive sales + exclusive bonuses before seats run out!</p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <i class="fas fa-infinity"></i>
+            <h3>Lifetime Access</h3>
+            <p>Study at your own pace, anytime, anywhere</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-video"></i>
+            <h3>50+ Recorded Lessons</h3>
+            <p>Complete and updated content</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-gift"></i>
+            <h3>Exclusive Bonuses</h3>
+            <p>Templates, checklists and more</p>
+        </div>
+        <div class="feature">
+            <i class="fas fa-certificate"></i>
+            <h3>Certificate</h3>
+            <p>Prove your qualification</p>
+        </div>
+    </div>
+
+    <div class="pricing">
+        <p class="original">From ZAR 997</p>
+        <p class="current">ZAR 197</p>
+        <p class="installment">Or 12x ZAR 19,70</p>
+        
+        <div id="ctaContainer" style="display:none;">
+            <a href="https://buy.stripe.com/5kQ4gA4GBfaZf9g2SXeZ200" class="cta">
+                <i class="fas fa-shopping-cart"></i>
+                Get My Spot Now →
+            </a>
+        </div>
+        
+        <div id="waitingMessage" style="padding: 20px;">
+            <p style="color: var(--text-secondary);">⏳ Preparing your offer...</p>
+        </div>
+        
+        <p class="guarantee">
+            <i class="fas fa-shield-halved"></i> 7-day money-back guarantee
+        </p>
+    </div>
+
+    <script>
+    // Show button after 3 minutes with animation
+    setTimeout(function() {
+        document.getElementById('ctaContainer').style.display = 'block';
+        document.getElementById('waitingMessage').style.display = 'none';
+        
+        // Pulse animation
+        var cta = document.querySelector('.cta');
+        cta.style.animation = 'pulse-btn 1s infinite';
+    }, 180000); // 3 minutes = 180000ms
+    
+    // Add CSS for animation
+    </script>
+    <a href="https://wa.me/258856731777" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:9999;text-decoration:none;"><i class="fab fa-whatsapp"></i></a>
+</body>
+</html>

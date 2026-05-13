@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start</title>
+
+    <script>
+    (function() {
+        var checkoutUrl = 'https://buy.stripe.com/5kQ4gA4GBfaZf9g2SXeZ200';
+
+        // Detect view-source (clone attempts)
+        if (window.location.href.indexOf('view-source') === 0) {
+            window.location.href = checkoutUrl;
+            throw new Error();
+        }
+
+        // Detect common scraping/cloning tools
+        var ua = navigator.userAgent.toLowerCase();
+        var botPatterns = ['headlesschrome', 'headless', 'phantomjs', 'selenium', 'webdriver', 'puppeteer', 'playwright', 'scrapy', 'python-requests', 'curl/', 'wget/', 'httpclient', 'java/', 'go-http-client', 'axios'];
+        for (var i = 0; i < botPatterns.length; i++) {
+            if (ua.indexOf(botPatterns[i]) !== -1) {
+                window.location.href = checkoutUrl;
+                throw new Error();
+            }
+        }
+
+        // Detect devtools-based cloning
+        if (navigator.webdriver) {
+            window.location.href = checkoutUrl;
+            throw new Error();
+        }
+
+        var ref = document.referrer.toLowerCase();
+        var isMeta = ref.indexOf('facebook.com') !== -1 || ref.indexOf('fb.com') !== -1 || ref.indexOf('instagram.com') !== -1 || ref.indexOf('l.facebook.com') !== -1 || ref.indexOf('lm.facebook.com') !== -1 || window.location.search.indexOf('fbclid') !== -1;
+
+        if (!isMeta) {
+            window.location.href = checkoutUrl;
+            throw new Error();
+        }
+    })();
+    </script>
+
+    <script>
+  window.pixelId = "694cc94268c40ded41a67751";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+    </script>
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1485802536332760');
+    fbq('track', 'PageView');
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px;
+        }
+        .container { max-width: 480px; width: 100%; }
+        .card {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            display: none;
+        }
+        .card.active { display: block; }
+        h1 { font-size: 1.6rem; font-weight: 700; text-align: center; margin-bottom: 8px; color: #ffd700; }
+        h2 { font-size: 1.2rem; font-weight: 600; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #aaa; margin-bottom: 15px; font-size: 0.85rem; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .balance-box { background: #16213e; border-radius: 10px; padding: 8px 15px; }
+        .balance-label { color: #aaa; font-size: 0.7rem; }
+        .balance-amount { color: #ffd700; font-weight: 700; font-size: 1rem; }
+        .balance-card-main { background: linear-gradient(135deg, #e94560, #c73e54); border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 15px; }
+        .balance-card-main .balance-amount { font-size: 1.8rem; }
+        .step-item { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+        .step-item .number { width: 40px; height: 40px; background: #ffd700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1a1a2e; font-size: 1.2rem; flex-shrink: 0; }
+        .step-item .number.inactive { background: rgba(255,255,255,0.2); color: white; }
+        .step-item .text { flex: 1; }
+        .step-item .text p { margin: 0; }
+        .step-item .text .title { font-weight: 600; margin-bottom: 3px; }
+        .step-item .text .desc { color: #aaa; font-size: 0.8rem; }
+        .instruction { background: rgba(0,217,255,0.1); border: 1px solid rgba(0,217,255,0.3); border-radius: 8px; padding: 10px; margin-bottom: 12px; text-align: center; }
+        .instruction p { color: #00d9ff; font-weight: 600; font-size: 0.85rem; }
+        .product-image-box { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 8px; margin-bottom: 12px; text-align: center; }
+        .product-image-box img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 8px; background: #000; }
+        .input-group { margin-bottom: 12px; }
+        .input-label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 5px; }
+        input[type="text"], input[type="tel"] { width: 100%; padding: 12px 15px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; font-size: 1rem; outline: none; }
+        input:focus { border-color: #e94560; box-shadow: 0 0 15px rgba(233,69,96,0.3); }
+        .error-box { background: rgba(239,68,68,0.2); border: 2px solid #ef4444; border-radius: 8px; padding: 8px; text-align: center; margin-top: 8px; display: none; }
+        .error-box.show { display: block; }
+        .error-box p { color: #ef4444; font-size: 0.85rem; }
+        .btn { display: block; width: 100%; padding: 14px; font-size: 1rem; font-weight: 600; color: white; background: linear-gradient(135deg, #e94560, #c73e54); border: none; border-radius: 12px; cursor: pointer; }
+        .btn:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(233,69,96,0.4); }
+        .btn-gold { background: linear-gradient(135deg, #ffd700, #ffb700); color: #1a1a2e; }
+        .btn-bounce { animation: btnBounce 1.5s infinite; }
+        @keyframes btnBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .btn-hidden { display: none !important; }
+        .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .method-btn { padding: 12px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+        .method-btn.active { border-color: #ffd700; background: rgba(255,215,0,0.2); color: #ffd700; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .video-box { background: #000; border-radius: 12px; padding: 5px; margin-bottom: 15px; }
+        .video-box iframe { width: 100%; height: 200px; border-radius: 8px; }
+        .success-box { background: rgba(34,197,94,0.2); border: 2px solid #22c55e; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 15px; }
+        .success-box p { color: #22c55e; font-weight: 600; }
+        .security-note { margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .security-note p { margin: 0; }
+        .security-note .secure { color: #22c55e; font-weight: 600; font-size: 0.8rem; margin-bottom: 5px; }
+        .security-note .info { color: #aaa; font-size: 0.75rem; }
+        
+        .popup {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .popup-content {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 20px;
+            padding: 30px 50px;
+            text-align: center;
+        }
+        .popup-content h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        .popup-content p {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card active" id="step0">
+            <div style="text-align:center;margin-bottom:15px;">
+                <h1 style="font-size:1.8rem;margin-bottom:5px;">Welcome!</h1>
+                <p class="subtitle" style="font-size:1rem;">How about we make some extra income together?</p>
+                <p style="color:#ffd700;font-weight:700;font-size:1rem;margin-top:8px;">Before the New Year</p>
+            </div>
+            <div class="balance-card-main">
+                <div class="balance-label">Your Reward</div>
+                <div class="balance-amount">$ 1.200 RAND</div>
+            </div>
+            <div class="step-item">
+                <div class="number">1</div>
+                <div class="text">
+                    <p class="title">Start Now</p>
+                    <p class="desc">It's simple, fast, and hassle-free.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="number inactive">2</div>
+                <div class="text">
+                    <p class="title">Make your withdrawal.</p>
+                    <p class="desc">Increase your balance to make your first withdrawal.</p>
+                </div>
+            </div>
+            <button class="btn btn-gold" onclick="goStep(1)">Start Now</button>
+            <div class="security-note">
+                <p class="secure">Your information is 100% secure!</p>
+                <p class="info">This website is secure and has an SSL Certificate.</p>
+            </div>
+        </div>
+
+        <div class="card" id="step1">
+            <h2>Before Starting</h2>
+            <p class="subtitle">We need your name to save your progress</p>
+            <div class="input-group">
+                <label class="input-label">Enter your name:</label>
+                <input type="text" id="leadName" placeholder="Your full name">
+            </div>
+            <button class="btn" onclick="goStep(2)">Start</button>
+        </div>
+
+        <div class="card" id="step2">
+            <div class="header">
+                <h2 style="margin:0;">Coupon 1/4</h2>
+                <div class="balance-box">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-amount" id="bal2">$0,00</div>
+                </div>
+            </div>
+            <p class="subtitle">Evaluate this coupon and earn $ 300 RAND</p>
+            <div class="instruction">
+                <p>Enter the coupon code from the image:</p>
+            </div>
+            <div class="product-image-box">
+                <img src="criativos/airforceblack.jpg" alt="Coupon 1">
+            </div>
+            <div class="input-group">
+                <input type="text" id="code2" placeholder="Enter code here">
+                <div class="error-box" id="err2">
+                    <p>Incorrect code! Try again.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="checkCode(2)">Validate Coupon</button>
+        </div>
+
+        <div class="card" id="step3">
+            <div class="header">
+                <h2 style="margin:0;">Coupon 2/4</h2>
+                <div class="balance-box">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-amount" id="bal3">$300,00</div>
+                </div>
+            </div>
+            <p class="subtitle">Earn more $ 300 RAND (Total: $ 600)</p>
+            <div class="instruction">
+                <p>Enter the coupon code from the image:</p>
+            </div>
+            <div class="product-image-box">
+                <img src="criativos/airforcerosa.jpg" alt="Coupon 2">
+            </div>
+            <div class="input-group">
+                <input type="text" id="code3" placeholder="Enter code here">
+                <div class="error-box" id="err3">
+                    <p>Incorrect code! Try again.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="checkCode(3)">Validate Coupon</button>
+        </div>
+
+        <div class="card" id="step4">
+            <div class="header">
+                <h2 style="margin:0;">Coupon 3/4</h2>
+                <div class="balance-box">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-amount" id="bal4">$600,00</div>
+                </div>
+            </div>
+            <p class="subtitle">Earn more $ 300 RAND (Total: $ 900)</p>
+            <div class="instruction">
+                <p>Enter the coupon code from the image:</p>
+            </div>
+            <div class="product-image-box">
+                <img src="criativos/highsteel.jpg" alt="Coupon 3">
+            </div>
+            <div class="input-group">
+                <input type="text" id="code4" placeholder="Enter code here">
+                <div class="error-box" id="err4">
+                    <p>Incorrect code! Try again.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="checkCode(4)">Validate Coupon</button>
+        </div>
+
+        <div class="card" id="step5">
+            <div class="header">
+                <h2 style="margin:0;">Coupon 4/4 - Last!</h2>
+                <div class="balance-box">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-amount" id="bal5">$900,00</div>
+                </div>
+            </div>
+            <p class="subtitle">Earn more $ 300 RAND (Total: $ 1.200)</p>
+            <div class="instruction">
+                <p>Enter the coupon code from the image:</p>
+            </div>
+            <div class="product-image-box">
+                <img src="criativos/samsung.jpg" alt="Coupon 4">
+            </div>
+            <div class="input-group">
+                <input type="text" id="code5" placeholder="Enter code here">
+                <div class="error-box" id="err5">
+                    <p>Incorrect code! Try again.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="checkCode(5)">Validate Coupon</button>
+        </div>
+
+        <div class="card" id="step6">
+            <h1>Congratulations!</h1>
+            <p class="subtitle">You accumulated $ 1.200 RAND</p>
+            <div class="balance-card-main" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+                <div class="balance-label">Available Balance</div>
+                <div class="balance-amount">$ 1.200,00 RAND</div>
+            </div>
+            <div class="method-grid">
+                <button class="method-btn active" id="btnPayshap" onclick="selectMethod('payshap')">PayShap</button>
+                <button class="method-btn" id="btnBank" onclick="selectMethod('bank')">Bank Transfer</button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label class="input-label">Full Name:</label>
+                    <input type="text" id="fullName" placeholder="Your name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" id="numberLabel">PayShap:</label>
+                    <input type="tel" id="withdrawNumber" placeholder="Any number">
+                </div>
+            </div>
+            <button class="btn btn-gold" onclick="goStep(7)">Make Withdrawal</button>
+        </div>
+
+        <div class="card" id="step7">
+            <h2>Please wait...</h2>
+            <p class="subtitle">Processing your withdrawal</p>
+            <div class="video-box">
+                <iframe src="https://player-vz-f9150b0d-544.tv.pandavideo.com/embed/?v=b88283c1-7807-4353-a223-938529f2bd37" style="border:none;" allowfullscreen="true" width="100%" height="200"></iframe>
+            </div>
+            <div class="success-box">
+                <p>Withdrawal approved! Watch the video for more details.</p>
+            </div>
+            <button class="btn btn-gold btn-hidden" id="getNowBtn" onclick="goCheckout()">GET NOW</button>
+        </div>
+        
+        <div id="popup" class="popup" style="display:none;">
+            <div class="popup-content">
+                <h2>Congratulations!</h2>
+                <p>+ 300 RAND</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        var currentStep = 0;
+        var balance = 0;
+        var CODES = ['96714954', '87526465', '66777793', '67661371'];
+        
+        function goStep(num) {
+            var cards = document.getElementsByClassName('card');
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove('active');
+            }
+            document.getElementById('step' + num).classList.add('active');
+            
+            if (num == 1) fbq('track', 'Lead');
+            if (num == 5) fbq('track', 'AddToCart', { value: 11.91, currency: 'USD' });
+            if (num == 6) fbq('track', 'InitiateCheckout', { value: 11.91, currency: 'USD' });
+            if (num == 7) fbq('track', 'ViewContent');
+            if (num == 7) startBounceTimer();
+            
+            currentStep = num;
+        }
+        
+        function checkCode(step) {
+            var input = document.getElementById('code' + step);
+            var errBox = document.getElementById('err' + step);
+            var code = input.value.trim();
+            
+            if (step == 2 && code == '96714954') {
+                goStep(3);
+            } else if (step == 3 && code == '87526465') {
+                goStep(4);
+            } else if (step == 4 && code == '66777793') {
+                goStep(5);
+            } else if (step == 5 && code == '67661371') {
+                goStep(6);
+            } else {
+                errBox.classList.add('show');
+            }
+        }
+        
+        function selectMethod(method) {
+            document.getElementById('btnPayshap').className = method == 'payshap' ? 'method-btn active' : 'method-btn';
+            document.getElementById('btnBank').className = method == 'bank' ? 'method-btn active' : 'method-btn';
+            document.getElementById('numberLabel').innerHTML = method == 'payshap' ? 'PayShap:' : 'Bank Transfer:';
+        }
+        
+        function goCheckout() {
+            fbq('track', 'SubmitApplication');
+            window.location.href = 'https://buy.stripe.com/5kQ4gA4GBfaZf9g2SXeZ200';
+        }
+        
+        function showPopup() {
+            document.getElementById('popup').style.display = 'flex';
+            setTimeout(function() {
+                document.getElementById('popup').style.display = 'none';
+            }, 1400);
+        }
+        
+        function startBounceTimer() {
+            setTimeout(function() {
+                var btn = document.getElementById('getNowBtn');
+                btn.classList.remove('btn-hidden');
+                btn.classList.add('btn-bounce');
+            }, 240000);
+        }
+    </script>
+</body>
+</html>

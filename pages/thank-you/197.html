@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You For Your Purchase!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/obrigado.css">
+    <style>
+        :root {
+            --bg-primary: #0F172A;
+            --bg-surface: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: rgba(255,255,255,0.08);
+            --brand: #6366F1;
+            --success: #22C55E;
+            --amber: #F59E0B;
+            --danger: #EF4444;
+        }
+        body { background: var(--bg-primary); color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <canvas class="confetti-canvas" id="confetti"></canvas>
+
+    <div class="page-wrapper">
+        <section class="hero-section">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="hero-title">Congratulations! 🎉</h1>
+            <p class="hero-subtitle">Your purchase was successful!</p>
+        </section>
+
+        <section class="glass-card order-summary" id="mainProduct">
+            <h2 class="section-title">✅ Your Order is Confirmed</h2>
+            <div class="order-number-row">
+                <span class="order-number-label">Order Number</span>
+                <span class="order-number-value" id="displayOrderId">
+                    #ORD-2026-001234
+                    <button class="copy-btn" onclick="copyOrderNumber()">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </span>
+            </div>
+            <div class="product-item" style="background: rgba(34, 197, 94, 0.1); border-left: 3px solid var(--success);">
+                <img src="https://placehold.co/112x112/6366F1/FFF?text=COURSE" alt="Course" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">Reddem Code - Digital Marketing Course</div>
+                    <div class="product-desc">Lifetime Access + Bonuses</div>
+                </div>
+                <div class="product-price" style="color: var(--success);">PAID ZAR 197</div>
+            </div>
+            <div class="payment-info" style="margin-top: 16px;">
+                <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                Payment confirmed via Credit Card •••• 4242
+            </div>
+        </section>
+
+        <section class="glass-card" id="orderBumpSection">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="background: rgba(245, 158, 11, 0.2); color: var(--amber); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">🎁 BONUS OFFER</span>
+            </div>
+            <h2 style="text-align: center; font-size: 22px; margin-bottom: 16px;">Add 10x Your Results</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 24px;">Proven strategies to multiply your results</p>
+            <div class="product-item" style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid var(--amber);">
+                <img src="https://placehold.co/112x112/F59E0B/FFF?text=10X" alt="10X" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">10x Your Results</div>
+                    <div class="product-desc">Proven Strategies Kit</div>
+                </div>
+                <div class="product-price">ZAR 57</div>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <p class="original-price">From ZAR 197</p>
+                <p class="special-price">For only ZAR 57</p>
+            </div>
+            <div class="countdown-timer" id="countdown1">
+                ⏰ Offer valid for <span id="timer1">15:00</span>
+            </div>
+            <a href="https://buy.stripe.com/eVq9AU6OJ0g5gdk659eZ201?products=197%2B57&total=254" class="cta-btn">
+                <i class="fas fa-plus-circle"></i>
+                Yes! Add - ZAR 57 →
+            </a>
+            <div style="text-align: center; margin-top: 12px;">
+                <button class="secondary-cta" onclick="dismissOrderBump()" style="background: none; border: none;">No thanks, checkout →</button>
+            </div>
+</section>
+
+        <footer class="support-footer">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="background: rgba(99, 102, 241, 0.2); color: var(--brand); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">⭐ UPGRADE</span>
+            </div>
+            <h2 style="text-align: center; font-size: 22px; margin-bottom: 16px;">Get Lifetime Access</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 24px;">Unlimited access to all courses</p>
+            <div class="product-item" style="background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--brand);">
+                <img src="https://placehold.co/112x112/6366F1/FFF?text=LIFETIME" alt="Lifetime" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">Lifetime Access - All Access Pass</div>
+                    <div class="product-desc">All courses + future updates</div>
+                </div>
+                <div class="product-price">ZAR 219</div>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <p class="original-price">From ZAR 997</p>
+                <p class="special-price">For only ZAR 219</p>
+                <p class="installment">or 12x ZAR 21,90</p>
+            </div>
+            <div class="social-proof" style="justify-content: center; margin-bottom: 20px;">
+                <span class="social-proof-text">+1,247 people already grabbed this</span>
+            </div>
+            <div class="countdown-timer" id="countdown2">
+                ⏰ Offer valid for <span id="timer2">15:00</span>
+            </div>
+            <a href="https://buy.stripe.com/6oUbJ2b4Z6Et7GOdxBeZ202" class="cta-btn">
+                <i class="fas fa-bolt"></i>
+                Yes! Upgrade now →
+            </a>
+            <div style="text-align: center; margin-top: 12px;">
+                <button class="secondary-cta" onclick="dismissUpsell()" style="background: none; border: none;">No thanks, continue</button>
+            </div>
+</section>
+
+        <!-- WhatsApp Float -->
+        <a href="https://wa.me/258856731777" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:9999;text-decoration:none;"><i class="fab fa-whatsapp"></i></a>
+            <h2 style="text-align: center; font-size: 22px; margin-bottom: 16px;">Join Our Network</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 24px;">Connect with entrepreneurs & professionals</p>
+            <div class="product-item" style="background: rgba(34, 197, 94, 0.1); border-left: 3px solid var(--success);">
+                <img src="https://placehold.co/112x112/22C55E/FFF?text=NETWORK" alt="Network" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">Exclusive Networking Group</div>
+                    <div class="product-desc">Private community</div>
+                </div>
+                <div class="product-price">ZAR 47</div>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <p class="original-price">From ZAR 197</p>
+                <p class="special-price" style="color: var(--success);">For only ZAR 47</p>
+                <p class="installment">or 10x ZAR 4,70</p>
+            </div>
+            <div class="countdown-timer" id="countdown3">
+                ⏰ Offer valid for <span id="timer3">15:00</span>
+            </div>
+            <a href="https://buy.stripe.com/dRm7sM1up1k93qy515eZ203" class="cta-btn" style="background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);">
+                <i class="fas fa-users"></i>
+                Yes! Join now →
+            </a>
+            <div style="text-align: center; margin-top: 12px;">
+                <button class="secondary-cta" onclick="finishCheckout()" style="background: none; border: none; color: var(--text-secondary);">No thanks, go to my account</button>
+            </div>
+        </section>
+
+        <div id="finalMessage" style="display: none; text-align: center; padding: 40px 20px;">
+            <div class="success-icon" style="background: var(--success);">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 style="font-size: 24px; margin-bottom: 12px;">You're All Set!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Check your email for access details</p>
+            <a href="https://v0-member-area-setup-kappa.vercel.app" class="cta-btn" style="display: inline-flex; max-width: 300px;">Access My Account <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <footer class="support-footer">
+            <div class="trust-badges">
+                <div class="trust-badge"><i class="fas fa-shield-halved"></i>100% Secure Payment</div>
+                <div class="trust-badge"><i class="fas fa-check-circle"></i>7-Day Guarantee</div>
+                <div class="trust-badge"><i class="fas fa-headset"></i>24/7 Support</div>
+            </div>
+            <p class="help-text">Questions? Talk to our support team</p>
+            <div class="support-buttons">
+                <a href="https://wa.me/258856731777" class="support-btn"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                <a href="mailto:support@reddemcode.com" class="support-btn"><i class="fas fa-envelope"></i>Email</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/258856731777" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:9999;text-decoration:none;"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // ============================================
+        // CONFIGURE YOUR IDS HERE
+        // ============================================
+        const META_PIXEL_ID = '1485802536332760';
+        const UTIMIFY_API_KEY = '95OzzsEqSzzypHj8xVad71eaNkDA540JxXkd';
+        const UTIMIFY_API_URL = 'https://api.utmify.com.br/api-credentials/orders';
+        const MEMBER_AREA_URL = 'https://v0-member-area-setup-kappa.vercel.app';
+        const BONUS_URL = 'https://v0-members-area-with-videos.vercel.app/';
+        
+        // Get products from URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const productsPurchased = urlParams.get('products') || '197';
+        const totalValue = parseInt(urlParams.get('total') || '197');
+        
+        // Load Meta Pixel
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', META_PIXEL_ID);
+
+        // ============================================
+        // TRACKING - Based on URL params
+        // ============================================
+        
+        let purchasedProducts = [];
+        let orderTotal = 197;
+        let productName = 'Reddem Code - Digital Marketing Course';
+        
+        if (productsPurchased === '197') {
+            purchasedProducts = [{ id: '197', name: 'Reddem Code Course', price: 197 }];
+            orderTotal = 197;
+            productName = 'Reddem Code - Digital Marketing Course';
+        } else if (productsPurchased === '197+57') {
+            purchasedProducts = [
+                { id: '197', name: 'Reddem Code Course', price: 197 },
+                { id: 'order_bump', name: '10x Your Results', price: 57 }
+            ];
+            orderTotal = 254;
+            productName = 'Reddem Code + 10x Your Results';
+        }
+        
+        const orderId = 'ORD-2026-' + Date.now().toString().slice(-6);
+
+        // Track Purchase Event to Meta Pixel
+        fbq('track', 'Purchase', {
+            value: orderTotal,
+            currency: 'ZAR',
+            content_ids: purchasedProducts.map(p => p.id),
+            contents: purchasedProducts.map(p => ({ id: p.id, quantity: 1, item_price: p.price })),
+            num_items: purchasedProducts.length,
+            order_id: orderId
+        });
+
+        console.log('Purchase tracked:', { orderId, total: orderTotal, products: purchasedProducts });
+
+        // Get customer data from URL
+        const customerName = urlParams.get('name') || 'Customer';
+        const customerEmail = urlParams.get('email') || 'customer@example.com';
+        const utmSource = urlParams.get('utm_source') || urlParams.get('src') || null;
+        const utmCampaign = urlParams.get('utm_campaign') || null;
+        
+        // Send to Utimify
+        function sendToUtimify() {
+            const now = new Date();
+            const createdAt = now.getFullYear() + '-' + 
+                String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                String(now.getDate()).padStart(2, '0') + ' ' + 
+                String(now.getHours()).padStart(2, '0') + ':' + 
+                String(now.getMinutes()).padStart(2, '0') + ':' + 
+                String(now.getSeconds()).padStart(2, '0');
+            
+            const productsForUtimify = purchasedProducts.map(p => ({
+                id: p.id,
+                name: p.name,
+                planId: null,
+                planName: null,
+                quantity: 1,
+                priceInCents: p.price * 100
+            }));
+            
+            fetch(UTIMIFY_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-token': UTIMIFY_API_KEY
+                },
+                body: JSON.stringify({
+                    orderId: orderId,
+                    platform: 'Stripe',
+                    paymentMethod: 'credit_card',
+                    status: 'paid',
+                    createdAt: createdAt,
+                    customer: {
+                        name: customerName,
+                        email: customerEmail,
+                        phone: null,
+                        document: null,
+                        country: 'ZA',
+                        ip: null
+                    },
+                    products: productsForUtimify,
+                    trackingParameters: {
+                        src: utmSource,
+                        sck: null,
+                        utm_source: utmSource,
+                        utm_campaign: utmCampaign,
+                        utm_medium: null,
+                        utm_content: null,
+                        utm_term: null
+                    },
+                    commission: {
+                        totalPriceInCents: orderTotal * 100,
+                        gatewayFeeInCents: 0,
+                        userCommissionInCents: 0,
+                        currency: 'ZAR'
+                    }
+                })
+            })
+            .then(res => res.json())
+            .then(data => console.log('Utimify:', data))
+            .catch(err => console.error('Utimify error:', err));
+        }
+        
+        sendToUtimify();
+
+        // ============================================
+        // PAGE ANIMATIONS
+        // ============================================
+        const confettiCanvas = document.getElementById('confetti');
+        const ctx = confettiCanvas.getContext('2d');
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        const colors = ['#6366F1', '#F59E0B', '#22C55E'];
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * confettiCanvas.width,
+                y: -20,
+                size: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speed: Math.random() * 2 + 1
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles.forEach(p => {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                p.y += p.speed;
+                if (p.y > confettiCanvas.height) p.y = -20;
+            });
+            requestAnimationFrame(animate);
+        }
+        setTimeout(() => { animate(); setTimeout(() => confettiCanvas.style.opacity = '0', 3000); }, 500);
+
+        // ============================================
+        // TIMER LOGIC
+        // ============================================
+        function startTimer(timerId, displayId, sectionId) {
+            let timeLeft = 15 * 60;
+            const display = document.getElementById(displayId);
+            const countdown = document.getElementById(timerId);
+            
+            const timer = setInterval(() => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 60) countdown.classList.add('warning');
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById(sectionId).style.display = 'none';
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        startTimer('countdown1', 'timer1', 'orderBumpSection');
+
+        function dismissOrderBump() {
+            // Redirect to member area when declining bonus offer
+            window.location.href = MEMBER_AREA_URL;
+        }
+
+        function finishCheckout() {
+            window.location.href = MEMBER_AREA_URL;
+        }
+
+        function copyOrderNumber() {
+            navigator.clipboard.writeText(orderId);
+            document.getElementById('displayOrderId').textContent = '#' + orderId;
+            const btn = document.querySelector('.copy-btn');
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => btn.innerHTML = '<i class="far fa-copy"></i>', 2000);
+        }
+        
+        // WhatsApp Support Popup
+        setTimeout(() => {
+            if (confirm('Precisa de ajuda? Fale connosco no WhatsApp!')===true) {
+                window.open('https://wa.me/258856731777', '_blank');
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

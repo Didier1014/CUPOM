@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You For Your Upgrade!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/obrigado.css">
+    <style>
+        :root {
+            --bg-primary: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: rgba(255,255,255,0.08);
+            --brand: #6366F1;
+            --success: #22C55E;
+            --amber: #F59E0B;
+        }
+        body { background: var(--bg-primary); color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <canvas class="confetti-canvas" id="confetti"></canvas>
+
+    <div class="page-wrapper">
+        <section class="hero-section">
+            <div class="success-icon" style="background: var(--brand);">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="hero-title">Awesome! 🎉</h1>
+            <p class="hero-subtitle">Your upgrade was successful!</p>
+        </section>
+
+        <section class="glass-card" id="mainProduct">
+            <h2 class="section-title">✅ Your Upgrade is Confirmed</h2>
+            <div class="order-number-row">
+                <span class="order-number-label">Order Number</span>
+                <span class="order-number-value">
+                    #ORD-2026-001235
+                    <button class="copy-btn" onclick="copyOrderNumber()">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </span>
+            </div>
+            <div class="product-list">
+                <div class="product-item" style="background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--brand);">
+                    <img src="https://placehold.co/112x112/6366F1/FFF?text=LIFETIME" alt="Lifetime" class="product-thumb">
+                    <div class="product-info">
+                        <div class="product-name">Lifetime Access - All Access Pass</div>
+                        <div class="product-desc">All courses + future updates</div>
+                    </div>
+                    <div class="product-price" style="color: var(--brand);">PAID ZAR 219</div>
+                </div>
+            </div>
+            <div class="product-item" style="background: rgba(34, 197, 94, 0.1); border-left: 3px solid var(--success); margin-top: 12px;">
+                <img src="https://placehold.co/112x112/22C55E/FFF?text=COURSE" alt="Course" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">Reddem Code - Digital Marketing Course</div>
+                    <div class="product-desc">Included in your purchase</div>
+                </div>
+                <div class="product-price" style="color: var(--success);">PAID</div>
+            </div>
+            <div class="payment-info" style="margin-top: 16px;">
+                <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                Payment confirmed via Credit Card •••• 4242
+            </div>
+        </section>
+
+        <section class="glass-card" id="downsellSection">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="background: rgba(34, 197, 94, 0.2); color: var(--success); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">
+                    🎯 LAST CHANCE
+                </span>
+            </div>
+            <h2 style="text-align: center; font-size: 22px; margin-bottom: 16px;">Join Our Exclusive Network</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 24px;">
+                Connect with like-minded entrepreneurs and professionals
+            </p>
+            <div class="product-item" style="background: rgba(34, 197, 94, 0.1); border-left: 3px solid var(--success);">
+                <img src="https://placehold.co/112x112/22C55E/FFF?text=NETWORK" alt="Network" class="product-thumb">
+                <div class="product-info">
+                    <div class="product-name">Exclusive Networking Group</div>
+                    <div class="product-desc">Private community for professionals</div>
+                </div>
+                <div class="product-price">ZAR 47</div>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <p class="original-price">From ZAR 197</p>
+                <p class="special-price" style="color: var(--success);">For only ZAR 47</p>
+                <p class="installment">or 10x ZAR 4,70</p>
+            </div>
+            <div class="countdown-timer" id="countdown">
+                ⏰ Offer valid for <span id="timer">15:00</span>
+            </div>
+            <a href="https://buy.stripe.com/dRm7sM1up1k93qy515eZ203" class="cta-btn" style="background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);">
+                <i class="fas fa-users"></i>
+                Yes! Join the network →
+            </a>
+            <div style="text-align: center; margin-top: 12px;">
+                <button class="secondary-cta" onclick="finishCheckout()" style="background: none; border: none; color: var(--text-secondary);">No thanks, checkout →</button>
+            </div>
+        </section>
+
+        <div id="finalMessage" style="display: none; text-align: center; padding: 40px 20px;">
+            <div class="success-icon" style="background: var(--success);">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 style="font-size: 24px; margin-bottom: 12px;">You're All Set!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Check your email for access details</p>
+            <a href="https://v0-member-area-setup-kappa.vercel.app" class="cta-btn" style="display: inline-flex; max-width: 300px;">Access My Account <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <footer class="support-footer">
+            <div class="trust-badges">
+                <div class="trust-badge"><i class="fas fa-shield-halved"></i>100% Secure Payment</div>
+                <div class="trust-badge"><i class="fas fa-check-circle"></i>7-Day Guarantee</div>
+                <div class="trust-badge"><i class="fas fa-headset"></i>24/7 Support</div>
+            </div>
+            <p class="help-text">Questions? Talk to our support team</p>
+            <div class="support-buttons">
+                <a href="https://wa.me/258856731777" class="support-btn"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+                <a href="mailto:support@reddemcode.com" class="support-btn"><i class="fas fa-envelope"></i>Email</a>
+            </div>
+        </footer>
+    </div>
+
+    <a href="https://wa.me/258856731777" class="whatsapp-float" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:9999;text-decoration:none;transition:transform 0.3s;"><i class="fab fa-whatsapp"></i></a>
+
+    <div id="whatsappPopup" style="display:none;position:fixed;bottom:90px;right:20px;background:white;color:#333;padding:16px 20px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);max-width:280px;z-index:9999;">
+        <button onclick="this.parentElement.style.display='none'" style="position:absolute;top:8px;right:10px;background:none;border:none;color:#999;cursor:pointer;font-size:16px;">×</button>
+        <h4 style="margin:0 0 8px 0;font-size:16px;color:#075E54;"><i class="fab fa-whatsapp"></i> Need Help?</h4>
+        <p style="margin:0;font-size:14px;color:#555;">Chat with us on WhatsApp for instant support!</p>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURE YOUR IDS HERE
+        // ============================================
+        const META_PIXEL_ID = '1485802536332760';
+        const UTIMIFY_API_KEY = '95OzzsEqSzzypHj8xVad71eaNkDA540JxXkd';
+        const UTIMIFY_API_URL = 'https://api.utmify.com.br/api-credentials/orders';
+        const MEMBER_AREA_URL = 'https://v0-member-area-setup-kappa.vercel.app';
+        
+        // Load Meta Pixel
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', META_PIXEL_ID);
+
+        // ============================================
+        // TRACKING - Lifetime Access (R219)
+        // ============================================
+        
+        const purchasedProducts = [
+            { id: '297', name: 'Lifetime Access', price: 219 }
+        ];
+        
+        const orderTotal = 219;
+        const orderId = 'ORD-2026-' + Date.now().toString().slice(-6);
+
+        fbq('track', 'Purchase', {
+            value: orderTotal,
+            currency: 'ZAR',
+            content_ids: purchasedProducts.map(p => p.id),
+            contents: purchasedProducts.map(p => ({ id: p.id, quantity: 1, item_price: p.price })),
+            num_items: purchasedProducts.length,
+            order_id: orderId
+        });
+
+        console.log('Purchase tracked:', { orderId, total: orderTotal, products: purchasedProducts });
+
+        // Get customer data from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const customerName = urlParams.get('name') || 'Customer';
+        const customerEmail = urlParams.get('email') || 'customer@example.com';
+        const utmSource = urlParams.get('utm_source') || urlParams.get('src') || null;
+        const utmCampaign = urlParams.get('utm_campaign') || null;
+        
+        function sendToUtimify() {
+            const now = new Date();
+            const createdAt = now.getFullYear() + '-' + 
+                String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                String(now.getDate()).padStart(2, '0') + ' ' + 
+                String(now.getHours()).padStart(2, '0') + ':' + 
+                String(now.getMinutes()).padStart(2, '0') + ':' + 
+                String(now.getSeconds()).padStart(2, '0');
+            
+            const productsForUtimify = purchasedProducts.map(p => ({
+                id: p.id,
+                name: p.name,
+                planId: null,
+                planName: null,
+                quantity: 1,
+                priceInCents: p.price * 100
+            }));
+            
+            fetch(UTIMIFY_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-token': UTIMIFY_API_KEY
+                },
+                body: JSON.stringify({
+                    orderId: orderId,
+                    platform: 'Stripe',
+                    paymentMethod: 'credit_card',
+                    status: 'paid',
+                    createdAt: createdAt,
+                    customer: {
+                        name: customerName,
+                        email: customerEmail,
+                        phone: null,
+                        document: null,
+                        country: 'ZA',
+                        ip: null
+                    },
+                    products: productsForUtimify,
+                    trackingParameters: {
+                        src: utmSource,
+                        sck: null,
+                        utm_source: utmSource,
+                        utm_campaign: utmCampaign,
+                        utm_medium: null,
+                        utm_content: null,
+                        utm_term: null
+                    },
+                    commission: {
+                        totalPriceInCents: orderTotal * 100,
+                        gatewayFeeInCents: 0,
+                        userCommissionInCents: 0,
+                        currency: 'ZAR'
+                    }
+                })
+            })
+            .then(res => res.json())
+            .then(data => console.log('Utimify:', data))
+            .catch(err => console.error('Utimify error:', err));
+        }
+        
+        sendToUtimify();
+    </script>
+
+    <script>
+        // Confetti Animation
+        const confettiCanvas = document.getElementById('confetti');
+        const ctx = confettiCanvas.getContext('2d');
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        const colors = ['#6366F1', '#8B5CF6', '#22C55E'];
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * confettiCanvas.width,
+                y: -20,
+                size: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speed: Math.random() * 2 + 1
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles.forEach(p => {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                p.y += p.speed;
+                if (p.y > confettiCanvas.height) p.y = -20;
+            });
+            requestAnimationFrame(animate);
+        }
+        setTimeout(() => { animate(); setTimeout(() => confettiCanvas.style.opacity = '0', 3000); }, 500);
+
+        let timeLeft = 15 * 60;
+        const display = document.getElementById('timer');
+        const countdown = document.getElementById('countdown');
+
+        const timer = setInterval(() => {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (timeLeft <= 60) countdown.classList.add('warning');
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                document.getElementById('downsellSection').style.display = 'none';
+            }
+            timeLeft--;
+        }, 1000);
+
+        function finishCheckout() {
+            document.getElementById('downsellSection').style.display = 'none';
+            window.location.href = 'https://v0-member-area-setup-kappa.vercel.app';
+        }
+
+        function copyOrderNumber() {
+            navigator.clipboard.writeText(orderId);
+            const btn = document.querySelector('.copy-btn');
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => btn.innerHTML = '<i class="far fa-copy"></i>', 2000);
+        }
+
+        setTimeout(() => { document.getElementById('whatsappPopup').style.display = 'block'; }, 5000);
+    </script>
+</body>
+</html>

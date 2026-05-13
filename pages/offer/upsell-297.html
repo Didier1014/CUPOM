@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offer | Upgrade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/obrigado.css">
+    <style>
+        :root {
+            --bg-primary: #0F172A;
+            --bg-surface: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: rgba(255,255,255,0.08);
+            --brand: #6366F1;
+            --success: #22C55E;
+            --amber: #F59E0B;
+            --danger: #EF4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <section class="upsell-card">
+            <div class="countdown-timer" id="countdown">
+                ⏰ Offer valid for <span id="timer">15:00</span>
+            </div>
+            <div class="urgency-badge">⏰ EXCLUSIVE OFFER - VALID FOR 15 MINUTES</div>
+            <h3>Still time to get the upgrade!</h3>
+            
+            <div class="upsell-product">
+                <img src="https://placehold.co/280x280/F59E0B/FFF?text=LIFETIME" alt="Lifetime Access">
+                <div class="upsell-product-info">
+                    <h4>Lifetime Access - All Access Pass</h4>
+                    <p>Unlimited access to all current and future courses + priority support</p>
+                    <div class="original-price">From ZAR 997</div>
+                    <div class="special-price">For only ZAR 219</div>
+                    <div class="installment">or 12x ZAR 21,90</div>
+                    <div class="savings-badge">SAVE ZAR 700</div>
+                </div>
+            </div>
+            
+            <div class="social-proof">
+                <div class="social-avatars">
+                    <img src="https://placehold.co/64x64/random?text=1" alt="Avatar">
+                    <img src="https://placehold.co/64x64/random?text=2" alt="Avatar">
+                    <img src="https://placehold.co/64x64/random?text=3" alt="Avatar">
+                </div>
+                <span class="social-proof-text">+1,247 people already grabbed this offer today</span>
+            </div>
+            
+            <a href="https://buy.stripe.com/6oUbJ2b4Z6Et7GOdxBeZ202" class="cta-btn">
+                <i class="fas fa-bolt"></i>
+                Yes! Add to my order →
+            </a>
+            <a href="../thank-you/197.html" class="secondary-cta">No, I'll pass on this offer</a>
+        </section>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'offer_countdown_297';
+        
+        function getStoredTime() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) return parseInt(stored);
+            return 15 * 60;
+        }
+        
+        let timeLeft = getStoredTime();
+        const timerEl = document.getElementById('timer');
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 60) countdownEl.classList.add('warning');
+            if (timeLeft <= 0) {
+                document.querySelector('.upsell-card').innerHTML = '<p style="text-align:center;">⏰ Offer expired</p>';
+                return;
+            }
+            
+            timeLeft--;
+            localStorage.setItem(STORAGE_KEY, timeLeft);
+            setTimeout(updateTimer, 1000);
+        }
+        
+        updateTimer();
+    </script>
+
+    <a href="https://wa.me/258856731777" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:9999;text-decoration:none;"><i class="fab fa-whatsapp"></i></a>
+</body>
+</html>

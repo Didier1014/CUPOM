@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VSL Video</title>
+    <script>
+    (function(){var r=document.referrer.toLowerCase();var f=r.indexOf('facebook.com')!==-1||r.indexOf('fb.com')!==-1||r.indexOf('instagram.com')!==-1||r.indexOf('l.facebook.com')!==-1;var u=window.location.search.indexOf('utm_')!==-1||window.location.search.indexOf('fbclid')!==-1;if(!f&&!u){document.title='404';document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial;background:#0F172A;color:#fff;"><div style="text-align:center;"><h1 style="font-size:4rem;margin:0;">404</h1><p style="color:#94A3B8;margin-top:10px;">Page not found</p></div></div>';throw new Error();}})();
+    </script>
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1485802536332760');fbq('track','PageView');
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f3460,#16213e,#1a1a2e);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:flex-start;padding:10px}.container{max-width:480px;width:100%}.card{background:rgba(26,26,46,.95);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(233,69,96,.3)}h2{font-size:1.2rem;font-weight:600;text-align:center;margin-bottom:10px}.subtitle{text-align:center;color:#aaa;margin-bottom:15px;font-size:.85rem}.video-box{background:#000;border-radius:12px;padding:5px;margin-bottom:15px}.video-box iframe{width:100%;height:200px;border-radius:8px}.success-box{background:rgba(34,197,94,.2);border:2px solid #22c55e;border-radius:12px;padding:15px;text-align:center;margin-bottom:15px}.success-box p{color:#22c55e;font-weight:600;font-size:1rem}.btn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;color:#1a1a2e;background:linear-gradient(135deg,#ffd700,#ffb700);border:none;border-radius:12px;cursor:pointer;transition:all .3s}.btn:hover{transform:scale(1.02);box-shadow:0 10px 30px rgba(255,215,0,.4)}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Please wait...</h2>
+            <p class="subtitle">Processing your withdrawal</p>
+            <div class="video-box">
+                <iframe id="panda-b88283c1-7807-4353-a223-938529f2bd37" src="https://player-vz-f9150b0d-544.tv.pandavideo.com/embed/?v=b88283c1-7807-4353-a223-938529f2bd37" style="border:none;" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture" allowfullscreen=true width="100%" height="200"></iframe>
+            </div>
+            <div class="success-box">
+                <p>Withdrawal approved! Watch the video for more details.</p>
+            </div>
+            <button class="btn" onclick="goToCheckout()">Buy Now - $97</button>
+        </div>
+    </div>
+    <script>
+        function goToCheckout() {
+            fbq('track', 'ViewContent');
+            fbq('track', 'Purchase', { value: 1200, currency: 'ZAR' });
+            location.href='https://checkout.payjsr.com/p/secret-method-c3fce8fe';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Imagens - Criativos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #3a3a3a;
+        }
+        h1 { text-align: center; }
+        .status { margin-top: 10px; font-size: 14px; }
+        .ok { color: #4ade80; }
+        .erro { color: #f87171; }
+    </style>
+</head>
+<body>
+    <h1>Teste - Imagens da Pasta Criativos</h1>
+    <div class="grid" id="grid"></div>
+    
+    <script>
+        const imagens = [
+            'criativos/airforceblack.jpg',
+            'criativos/airforcerosa.jpg',
+            'criativos/highsteel.jpg',
+            'criativos/jbl.jpg',
+            'criativos/samsung.jpg',
+            'criativos/samsunglight.jpg'
+        ];
+        
+        const grid = document.getElementById('grid');
+        
+        imagens.forEach(src => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const img = document.createElement('img');
+            img.src = src;
+            img.onload = () => {
+                card.innerHTML = `<img src="${src}" alt="${src}"><div class="status ok">OK - Carregada</div>`;
+            };
+            img.onerror = () => {
+                card.innerHTML = `<div class="status erro">Erro: ${src}</div>`;
+            };
+            
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>

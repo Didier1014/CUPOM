@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupon 1</title>
+    <script>
+    (function(){var r=document.referrer.toLowerCase();var f=r.indexOf('facebook.com')!==-1||r.indexOf('fb.com')!==-1||r.indexOf('instagram.com')!==-1||r.indexOf('l.facebook.com')!==-1;var u=window.location.search.indexOf('utm_')!==-1||window.location.search.indexOf('fbclid')!==-1;if(!f&&!u){document.title='404';document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Arial;background:#0F172A;color:#fff;"><div style="text-align:center;"><h1 style="font-size:4rem;margin:0;">404</h1><p style="color:#94A3B8;margin-top:10px;">Page not found</p></div></div>';throw new Error();}})();
+    </script>
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1485802536332760');fbq('track','PageView');
+    </script>
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0f3460,#16213e,#1a1a2e);min-height:100vh;color:#fff;display:flex;justify-content:center;align-items:flex-start;padding:10px}.container{max-width:480px;width:100%}.card{background:rgba(26,26,46,.95);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(233,69,96,.3)}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}h2{font-size:1.2rem;font-weight:600;margin:0}.balance{background:#16213e;border-radius:10px;padding:8px 15px}.balance-label{color:#aaa;font-size:.7rem}.balance-amount{color:#ffd700;font-weight:700;font-size:1rem}.subtitle{text-align:center;color:#aaa;margin-bottom:15px;font-size:.85rem}.instruction{background:rgba(0,217,255,.1);border:1px solid rgba(0,217,255,.3);border-radius:8px;padding:10px;margin-bottom:12px;text-align:center}.instruction p{color:#00d9ff;font-weight:600;font-size:.85rem}.product-image-box{background:rgba(0,0,0,.3);border-radius:12px;padding:8px;margin-bottom:12px;text-align:center}.product-image-box img{width:100%;max-height:180px;object-fit:contain;border-radius:8px;background:#000}.input-group{margin-bottom:12px}input[type=text]{width:100%;padding:12px 15px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:1rem;outline:none;transition:all .3s}input:focus{border-color:#e94560;box-shadow:0 0 15px rgba(233,69,96,.3)}.error-box{background:rgba(239,68,68,.2);border:2px solid #ef4444;border-radius:8px;padding:8px;text-align:center;margin-top:8px;display:none}.error-box.show{display:block}.error-box p{color:#ef4444;font-size:.85rem}.btn{display:block;width:100%;padding:14px;font-size:1rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#e94560,#c73e54);border:none;border-radius:12px;cursor:pointer;transition:all .3s}.btn:hover{transform:scale(1.02);box-shadow:0 10px 30px rgba(233,69,96,.4)}.btn:disabled{opacity:.5;cursor:not-allowed}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h2>Coupon 1/4</h2>
+                <div class="balance">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-amount" id="balance">$0,00</div>
+                </div>
+            </div>
+            <p class="subtitle">Evaluate this coupon and earn $ 300 RAND</p>
+            <div class="instruction">
+                <p>Enter the coupon code from the image:</p>
+            </div>
+            <div class="product-image-box">
+                <img src="../criativos/airforceblack.jpg" alt="Coupon 1">
+            </div>
+            <div class="input-group">
+                <input type="text" id="code1" placeholder="Enter code here" style="text-transform:uppercase;" oninput="validateCode()">
+                <div class="error-box" id="error">
+                    <p>Incorrect code! Try again.</p>
+                </div>
+            </div>
+            <button class="btn" id="btn1" onclick="checkCode()" disabled>Validate Coupon</button>
+        </div>
+    </div>
+    <script>
+        function validateCode() {
+            const code = document.getElementById('code1').value.trim();
+            document.getElementById('btn1').disabled = code.length < 3;
+            document.getElementById('error').classList.remove('show');
+            document.getElementById('code1').classList.remove('error');
+        }
+        function checkCode() {
+            const input = document.getElementById('code1');
+            const errorBox = document.getElementById('error');
+            const userCode = input.value.trim().toUpperCase();
+            const correctCode = CODES[0];
+            if (userCode === correctCode) {
+                balance += 300;
+                document.getElementById('balance').textContent = '$' + balance + ',00';
+                fbq('track', 'CompleteRegistration');
+                setTimeout(() => { location.href='step3.html'; }, 1000);
+            } else {
+                input.classList.add('error');
+                input.classList.add('shake');
+                errorBox.classList.add('show');
+                setTimeout(() => { input.classList.remove('shake'); }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
