@@ -31,7 +31,7 @@ export const products = {
     ],
     image: '/images/product-297.jpg',
     stripePriceId: 'price_upsell',
-    stripeCheckoutLink: 'https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2',
+    stripeCheckoutLink: 'https://buy.stripe.com/6oUbJ2b4Z6Et7GOdxBeZ202',
     upsellId: null,
     downsellId: '197'
   }
@@ -51,7 +51,7 @@ export const upsells = {
     savings: 700,
     savingsDisplay: 'SAVE ZAR 700',
     image: '/images/upsell-297.jpg',
-    stripeCheckoutLink: 'https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2',
+    stripeCheckoutLink: 'https://buy.stripe.com/6oUbJ2b4Z6Et7GOdxBeZ202',
     countdownMinutes: 15,
     socialProof: '+1,247 people already grabbed this offer today',
     avatarCount: 1247
@@ -72,7 +72,7 @@ export const downsells = {
     savings: 150,
     savingsDisplay: 'SAVE ZAR 150',
     image: '/images/downsell-197.jpg',
-    stripeCheckoutLink: 'https://app.quorapay.online/pay/cfbaa652-ab06-4c4c-8869-974b1f26ffc2',
+    stripeCheckoutLink: 'https://buy.stripe.com/dRm7sM1up1k93qy515eZ203',
     countdownMinutes: 15,
     socialProof: '+847 people already grabbed this offer today',
     avatarCount: 847
